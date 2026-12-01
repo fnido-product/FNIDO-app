@@ -1,0 +1,71 @@
+# FNIDO-app .gitignore
+# 原则：精确匹配，避免过宽 glob 误伤正常源码与文档。
+# REVIEW-1 修订：移除原 token* / credentials* 两条过宽规则（会误伤 tokenizer.py、
+# credentials_helper.py 等正常源码），改为精确后缀 + 专用目录。
+
+# 凭证与密钥（绝不入库）
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+token.json
+token.yaml
+token.yml
+credentials.json
+credentials.yaml
+credentials.yml
+.secrets/
+secrets/
+
+# 数据库与本地存储（含 SQLite 伴生文件）
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.mdb
+
+# 日志
+*.log
+logs/
+
+# 缓存与构建产物
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 备份（精确后缀 + 目录，不用更宽通配）
+*.bak
+*.backup
+*.old
+*~
+backups/
+
+# 导出包（按目录约定 + 明确后缀；不排除 *.md / *.json / *.csv 整类，避免误伤正常文档与样例）
+exports/
+*.dump
+*.sql.gz
+
+# 本地环境
+.venv/
+venv/
+node_modules/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
