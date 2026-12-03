@@ -170,3 +170,25 @@ This document does not decide:
 **Recommendation:** Do not approve FN-SQL-001 V1.1 as a verified multi-user isolation schema on the evidence currently available. Keep the work in draft until G1–G5 are resolved and a test harness is run against the approved candidate.
 
 **Execution status:** No SQL was executed for this document. No database, application source, migration, or production data was modified. Cases A–N are specified only; none is reported as passed.
+
+
+## 9. K-1 evidence-target regression supplement
+
+A review pass against the explicit K-1 polymorphic-evidence proposal found that the A–N matrix should name the evidence target relationship itself, not only evidence.source_id. Add these cases to the future harness; they are specification additions, not executed tests.
+
+| Case | Setup / operation | Expected result |
+|---|---|---|
+| K1-A — Valid memory evidence | U1 evidence has related_type='memory' and references U1 memory only | Accept |
+| K1-B — Valid decision evidence | U1 evidence has related_type='decision' and references U1 decision only | Accept |
+| K1-C — Cross-owner memory evidence INSERT | U1 evidence references U2 memory | Reject |
+| K1-D — Cross-owner decision evidence INSERT | U1 evidence references U2 decision | Reject |
+| K1-E — Cross-owner memory evidence UPDATE | Valid U1 evidence target is changed to U2 memory | Reject; original row remains intact |
+| K1-F — Cross-owner decision evidence UPDATE | Valid U1 evidence target is changed to U2 decision | Reject; original row remains intact |
+| K1-G — Type/target mismatch | related_type='memory' while only related_decision_id is populated, or vice versa | Reject |
+| K1-H — Both/neither targets | Both target IDs populated, or both NULL | Reject |
+| K1-I — Referenced target deletion | Attempt to delete/archive a memory or decision referenced by evidence | Follow approved retention rule; no silent evidence loss |
+| K1-J — Same-owner target reassignment | Reassign evidence from one U1 memory/decision to another valid U1 target | Accept only if product rules permit |
+
+These cases are required because the K-1 candidate changes the evidence schema and the integrity of its two target columns must be proven independently from source_id integrity.
+
+The final implementation must also confirm that nullable composite foreign keys behave as intended for the inactive target column and that the exactly-one-target CHECK is enforced on both INSERT and UPDATE.
