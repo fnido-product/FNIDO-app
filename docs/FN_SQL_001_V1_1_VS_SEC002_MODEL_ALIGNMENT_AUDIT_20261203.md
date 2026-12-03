@@ -72,3 +72,35 @@ The original handoff's K-2 asks for approval of “content destruction + audit r
 - No PR was merged; no main-branch or deployment change is authorized by this document.
 
 **Audit disposition: original V1.1 DDL remains not approved for implementation. SEC-002 model evidence remains useful but must not be represented as full-schema acceptance.**
+
+
+## 8. Follow-up search: authoritative data dictionary and migration design review
+
+Additional sources checked after the initial static audit:
+
+- Library search for `FN-DATA-001 V1.1`, `FN-DATA-001` with the ten table names, and the exact expected identifier/field terms.
+- Gmail search for exact `"FN-DATA-001"`, `"数据字典" FNIDO`, `"十表" "字段" FNIDO`, and `filename:FN-DATA-001`.
+- Retrieved the 2026-11-30 file `FNIDO_四表到十表_只读兼容迁移设计审查_20261130.docx`.
+
+### Result
+
+**The authoritative FN-DATA-001 V1.1 original data dictionary remains NOT FOUND in the searched Library and connected Gmail results.** The search did find the 2026-11-30 migration design review, which is a derivative design review—not the original dictionary. It explicitly describes itself as a draft, unapproved and unexecuted, and states that it is based on the 2026-11-28 candidate `backend/db.py`, `SCHEMA_GAP_MATRIX.md`, FN-SQL-001 V1.1 and SEC-002 V1.2.1.
+
+The design review provides a useful proposed mapping (e.g. old INTEGER IDs to stable TEXT IDs, old confidence percentage to 0–1 after range confirmation, source free text to candidate sources, memory_versions to memory_revisions, and context_generations to only the fields that can be evidenced). It also explicitly forbids inventing user identity, decision/evidence/outcome records, missing version metadata, or splitting free-text source strings into guessed sources.
+
+It reiterates the open K decisions:
+- K-1: retain the split evidence target as a candidate, but add UPDATE protection and assess composite foreign keys before approval.
+- K-2: current content-clearing scope is incomplete; define single-memory and account deletion separately, including evidence/source/log/context-generation/export/cache copies and shared-source reference behavior.
+- K-3: proposed enum values are implementation suggestions, not values proven to be prescribed by FN-DATA-001; define a state machine before CHECK constraints.
+- Release boundary: absent authentication/multi-tenancy, the current four-table app is only a local single-user prototype, not a multi-user product data boundary.
+
+### Evidence boundary
+
+The 2026-11-30 review is evidence of a design proposal and of the sources its author says were reviewed. It does not supply the original FN-DATA-001 data dictionary, and it does not independently prove the full ten-table DDL conforms to that dictionary. No missing field definition, enum, relationship, or business rule has been reconstructed from inference.
+
+### Updated disposition
+
+1. Keep the authoritative data dictionary marked **NOT FOUND** (within the Library and connected Gmail search scope above).
+2. Treat the 2026-11-30 migration review as a derivative design document only.
+3. Do not approve K-1/K-2/K-3 by implication.
+4. Continue migration freeze; no schema generation or migration execution until the original source dictionary is recovered or the leader explicitly authorizes a new, versioned replacement specification.
